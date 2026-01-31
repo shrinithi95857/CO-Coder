@@ -1,0 +1,12 @@
+flask==3.0.0
+flask-cors==4.0.0
+flask-socketio==5.3.5
+pymongo==4.5.0
+python-socketio==5.10.0
+python-engineio==4.8.0
+eventlet==0.35.1
+python-dotenv==1.0.0
+dnspython==2.4.2
+psutil==5.9.6
+requests==2.31.0
+chardet==5.2.0

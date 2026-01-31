@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Execution Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+        .code-input {
+            width: 100%;
+            height: 150px;
+            background: #2d2d30;
+            color: #d4d4d4;
+            border: 1px solid #3e3e42;
+            padding: 10px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .run-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .run-btn:hover {
+            background: #218838;
+        }
+        .output {
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            min-height: 100px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+        .error {
+            color: #f14c4c;
+        }
+        .success {
+            color: #4ec9b0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Code Execution Test</h1>
+    
+    <div class="test-section">
+        <h2>JavaScript Test</h2>
+        <textarea class="code-input" id="js-code">console.log("Hello from JavaScript!");
+console.log("Current time:", new Date().toLocaleString());</textarea>
+        <button class="run-btn" onclick="runCode('javascript')">▶️ Run JavaScript</button>
+        <div id="js-output" class="output"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Python Test</h2>
+        <textarea class="code-input" id="py-code">print("Hello from Python!")
+print("Current time:", __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M:%S"))</textarea>
+        <button class="run-btn" onclick="runCode('python')">▶️ Run Python</button>
+        <div id="py-output" class="output"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Java Test</h2>
+        <textarea class="code-input" id="java-code">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello from Java!");
+        System.out.println("Current time: " + new java.util.Date());
+    }
+}</textarea>
+        <button class="run-btn" onclick="runCode('java')">▶️ Run Java</button>
+        <div id="java-output" class="output"></div>
+    </div>
+
+    <script>
+        async function runCode(language) {
+            const codeTextarea = document.getElementById(`${language === 'javascript' ? 'js' : language === 'python' ? 'py' : 'java'}-code`);
+            const outputDiv = document.getElementById(`${language === 'javascript' ? 'js' : language === 'python' ? 'py' : 'java'}-output`);
+            
+            const code = codeTextarea.value;
+            outputDiv.textContent = 'Running...';
+            outputDiv.className = 'output';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        code: code,
+                        language: language,
+                        input: '',
+                        timeout: 30
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    outputDiv.textContent = result.output || 'Code executed successfully (no output)';
+                    outputDiv.className = 'output success';
+                } else {
+                    outputDiv.textContent = `Error: ${result.error}`;
+                    outputDiv.className = 'output error';
+                }
+            } catch (error) {
+                outputDiv.textContent = `Connection Error: ${error.message}`;
+                outputDiv.className = 'output error';
+            }
+        }
+    </script>
+</body>
+</html>

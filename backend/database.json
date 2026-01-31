@@ -1,0 +1,110 @@
+{
+  "users": {
+    "180a79c4-3cba-46ed-aaa0-83b6a42c9983": {
+      "username": "Anonymous",
+      "email": null,
+      "color": "#96CEB4",
+      "created_at": "2026-01-29 07:11:04.262465",
+      "_id": "180a79c4-3cba-46ed-aaa0-83b6a42c9983"
+    },
+    "e55e326f-a3ec-4a8f-b240-f356f1ff5569": {
+      "username": "sound",
+      "email": null,
+      "color": "#BB8FCE",
+      "created_at": "2026-01-29 07:11:04.274965",
+      "_id": "e55e326f-a3ec-4a8f-b240-f356f1ff5569"
+    },
+    "63d16b04-cd9d-49be-9a62-25983690009e": {
+      "username": "sweth",
+      "email": null,
+      "color": "#4ECDC4",
+      "created_at": "2026-01-30 06:36:37.134470",
+      "_id": "63d16b04-cd9d-49be-9a62-25983690009e"
+    },
+    "1f643095-0456-4d25-971a-19ba5aa48988": {
+      "username": "sam",
+      "email": null,
+      "color": "#32CD32",
+      "created_at": "2026-01-30 07:01:27.268660",
+      "_id": "1f643095-0456-4d25-971a-19ba5aa48988"
+    }
+  },
+  "projects": {
+    "14ed2e9c-ae74-424f-acc3-1caee2c3f5f2": {
+      "name": "Default Project",
+      "owner_id": "180a79c4-3cba-46ed-aaa0-83b6a42c9983",
+      "collaborators": [
+        "180a79c4-3cba-46ed-aaa0-83b6a42c9983"
+      ],
+      "language": "python",
+      "global_content": "print(\"hiiiii from global\")",
+      "local_drafts": {},
+      "created_at": "2026-01-29 07:11:04.336155",
+      "updated_at": "2026-01-30 07:02:06.055701",
+      "_id": "14ed2e9c-ae74-424f-acc3-1caee2c3f5f2"
+    },
+    "2a1c246b-e343-47db-86e0-90671a1b1545": {
+      "name": "Default Project",
+      "owner_id": "e55e326f-a3ec-4a8f-b240-f356f1ff5569",
+      "collaborators": [
+        "e55e326f-a3ec-4a8f-b240-f356f1ff5569"
+      ],
+      "language": "javascript",
+      "global_content": "// Start coding here...\na = 5\nb = 10\n\nprint(a+b)\n",
+      "local_drafts": {},
+      "created_at": "2026-01-29 07:11:04.344661",
+      "updated_at": "2026-01-29 07:14:40.029464",
+      "_id": "2a1c246b-e343-47db-86e0-90671a1b1545"
+    }
+  },
+  "versions": {
+    "960fdaa9-8a56-4a21-9f27-46143af5da2a": {
+      "project_id": "2a1c246b-e343-47db-86e0-90671a1b1545",
+      "content": "// Start coding here...\na = 5\nb = 10\n\nprint(a+b)\n",
+      "captured_by": "sound",
+      "message": "addition",
+      "timestamp": "2026-01-29 07:13:14.853047",
+      "_id": "960fdaa9-8a56-4a21-9f27-46143af5da2a"
+    },
+    "bb22ea47-9683-4046-a96a-19d301513b07": {
+      "project_id": "2a1c246b-e343-47db-86e0-90671a1b1545",
+      "content": "// Start coding here...\na = 5\nb = 10\n\nprint(a+b)\n",
+      "captured_by": "sound",
+      "message": "subtract",
+      "timestamp": "2026-01-29 07:13:40.786739",
+      "_id": "bb22ea47-9683-4046-a96a-19d301513b07"
+    },
+    "aa5c5e2b-6ba6-41d7-8f92-879337d3d555": {
+      "project_id": "14ed2e9c-ae74-424f-acc3-1caee2c3f5f2",
+      "content": "// Start coding here...\na = 5\nb = 10\n\nprint(a-b)\n",
+      "captured_by": "sweth",
+      "message": "add",
+      "timestamp": "2026-01-30 06:37:32.088843",
+      "_id": "aa5c5e2b-6ba6-41d7-8f92-879337d3d555"
+    },
+    "c0a367b2-84a3-4c9e-b8be-99c2fec750ab": {
+      "project_id": "14ed2e9c-ae74-424f-acc3-1caee2c3f5f2",
+      "content": "// Start coding here...\na = 5\nb = 10\n\nprint(a-b)\n",
+      "captured_by": "sweth",
+      "message": "dddfg",
+      "timestamp": "2026-01-30 06:38:09.715114",
+      "_id": "c0a367b2-84a3-4c9e-b8be-99c2fec750ab"
+    },
+    "894a7826-9247-430d-809e-37934eb17522": {
+      "project_id": "14ed2e9c-ae74-424f-acc3-1caee2c3f5f2",
+      "content": "print(\"hiiiii from global\")",
+      "captured_by": "sweth",
+      "message": "global",
+      "timestamp": "2026-01-30 06:40:22.070566",
+      "_id": "894a7826-9247-430d-809e-37934eb17522"
+    },
+    "a194ada7-2b63-471a-9cbd-cfec4cf490ee": {
+      "project_id": "14ed2e9c-ae74-424f-acc3-1caee2c3f5f2",
+      "content": "print(\"hiiiii from global\")",
+      "captured_by": "sweth",
+      "message": "local",
+      "timestamp": "2026-01-30 06:53:37.056082",
+      "_id": "a194ada7-2b63-471a-9cbd-cfec4cf490ee"
+    }
+  }
+}

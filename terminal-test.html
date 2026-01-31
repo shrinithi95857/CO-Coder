@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .terminal {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 5px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        .terminal-header {
+            background: #252526;
+            padding: 8px 16px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .terminal-body {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .terminal-input {
+            display: flex;
+            padding: 8px 12px;
+            border-top: 1px solid #333;
+            align-items: center;
+        }
+        .terminal-input input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            outline: none;
+        }
+        .prompt {
+            color: #569cd6;
+            margin-right: 8px;
+        }
+        .output { color: #d4d4d4; }
+        .error { color: #f14c4c; }
+        .success { color: #4ec9b0; }
+        .info { color: #6a9955; }
+        .command { color: #569cd6; }
+    </style>
+</head>
+<body>
+    <h1>🖥️ Terminal Test</h1>
+    <p>Test the terminal functionality with the new exec command:</p>
+    
+    <div class="terminal">
+        <div class="terminal-header">
+            <span>💻 Terminal Test</span>
+            <span onclick="clearTerminal()" style="cursor: pointer;">✕</span>
+        </div>
+        <div class="terminal-body" id="output"></div>
+        <div class="terminal-input">
+            <span class="prompt">$</span>
+            <input type="text" id="commandInput" placeholder="Enter command..." onkeypress="handleKeyPress(event)">
+        </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <h3>Quick Tests:</h3>
+        <button onclick="execCommand('exec console.log(\'Hello from terminal!\')')">Test JavaScript</button>
+        <button onclick="execCommand('exec Math.sqrt(16)')">Test Math</button>
+        <button onclick="execCommand('help')">Show Help</button>
+        <button onclick="execCommand('clear')">Clear Terminal</button>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script>
+        const socket = io('http://localhost:5000');
+        const output = document.getElementById('output');
+        const commandInput = document.getElementById('commandInput');
+        
+        // Mock user and project for testing
+        const testUser = { _id: 'test-user-123' };
+        const testProject = { _id: 'test-project-123' };
+
+        socket.on('connect', () => {
+            addOutput('Connected to server!', 'success');
+            socket.emit('join_project', {
+                project_id: testProject._id,
+                user_id: testUser._id,
+                username: 'Test User',
+                color: '#007bff'
+            });
+        });
+
+        socket.on('terminal_output', (data) => {
+            if (data.project_id === testProject._id) {
+                addOutput(data.output, data.type || 'output');
+            }
+        });
+
+        socket.on('terminal_clear', (data) => {
+            if (data.project_id === testProject._id) {
+                clearTerminal();
+            }
+        });
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                const command = commandInput.value.trim();
+                if (command) {
+                    execCommand(command);
+                    commandInput.value = '';
+                }
+            }
+        }
+
+        function execCommand(command) {
+            addOutput(`$ ${command}`, 'command');
+            socket.emit('terminal_command', {
+                project_id: testProject._id,
+                user_id: testUser._id,
+                command: command,
+                terminal_id: 'default'
+            });
+        }
+
+        function addOutput(text, type = 'output') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearTerminal() {
+            output.innerHTML = '';
+        }
+
+        // Add welcome message
+        addOutput('Terminal test ready! Try "exec console.log(\'Hello!\')" or "help"', 'info');
+    </script>
+</body>
+</html>
